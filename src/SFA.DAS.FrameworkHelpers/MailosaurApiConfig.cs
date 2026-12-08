@@ -4,7 +4,9 @@ public abstract class MailosaurServerConfig
 {
     public string ServerName { get; set; }
 
-    public string ServerId { get; set; }
+    public FrameworkList<string> ServerIds { get; set; }
+
+    public string ServerId => ServerIds.First();
 
     public string ApiToken { get; set; }
 
@@ -19,10 +21,10 @@ public class MailosaurUser : MailosaurServerConfig
 {
     private readonly List<(string Email, DateTime ReceviedAfter)> EmailList;
 
-    public MailosaurUser(string serverName, string serverId, string apiToken)
+    public MailosaurUser(string serverName, FrameworkList<string> serverIds, string apiToken)
     {
         ServerName = serverName;
-        ServerId = serverId;
+        ServerIds = serverIds;
         ApiToken = apiToken;
         EmailList = [];
     }
