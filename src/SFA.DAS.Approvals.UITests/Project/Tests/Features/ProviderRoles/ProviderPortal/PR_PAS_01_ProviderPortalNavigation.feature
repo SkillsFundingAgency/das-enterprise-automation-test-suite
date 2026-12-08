@@ -3,6 +3,7 @@
 @provider
 @regression
 @pasproviderrole
+@testmailasourupdate
 Scenario: PR_PAS_01_ProviderPortalNavigation
 	Given the provider logs in as a <UserRole>
 	Then user can access Notification Settings page

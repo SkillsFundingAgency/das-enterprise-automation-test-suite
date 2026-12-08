@@ -127,9 +127,9 @@ public class MailosaurApiHelper(ScenarioContext context)
 
     private MailosaurApiConfig GetMailosaurAPIUser(string email)
     {
-        var serveId = email.Split('@')[1].Split(".")[0];
+ var serveIdfromemail = email.Split('@')[1].Split(".")[0];
 
-        return context.Get<FrameworkList<MailosaurApiConfig>>().Single(x => x.ServerId == serveId);
+        return context.Get<FrameworkList<MailosaurApiConfig>>().Single(x => x.ServerIds.Contains(serveIdfromemail));
     }
 
     private void SetDebugInformation(string message) => context.Get<ObjectContext>().SetDebugInformation(message);
