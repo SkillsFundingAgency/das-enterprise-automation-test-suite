@@ -105,7 +105,7 @@ namespace SFA.DAS.Approvals.UITests.Project.Helpers.StepsHelper.Employer
                 .CohortReference();
         }
 
-        public static DynamicHomePages DynamicHomePageStartToAddApprentice(AddAnApprenitcePage addAnApprenitcePage)
+        public static DynamicHomePages DynamicHomePageStartToAddApprentice(HowToAddLearnersPage addAnApprenitcePage)
         {
             return addAnApprenitcePage
                     .StartNowToSelectFunding()
@@ -234,7 +234,7 @@ namespace SFA.DAS.Approvals.UITests.Project.Helpers.StepsHelper.Employer
         }
 
         public LearnerRequestsPage GoToApprenticeRequestsPage() => _apprenticeHomePageStepsHelper.GoToEmployerApprenticesHomePage(true).ClickLearnerRequestsLink();
-        public AddAnApprenitcePage GoToAddAnApprenticePage() => _apprenticeHomePageStepsHelper.GoToEmployerApprenticesHomePage(true).ClickAddALearnerLink();
+        public HowToAddLearnersPage GoToAddAnApprenticePage() => _apprenticeHomePageStepsHelper.GoToEmployerApprenticesHomePage(true).ClickAddALearnerLink();
 
         public void EmployerValidateApprenticeIsFlexiJobAndDeliveryModelEditable()
         {
@@ -276,7 +276,7 @@ namespace SFA.DAS.Approvals.UITests.Project.Helpers.StepsHelper.Employer
 
         private ApproveLearnerDetailsPage SetApprenticeDetails(ApproveLearnerDetailsPage employerReviewYourCohortPage, int numberOfApprentices) => _setApprenticeDetailsHelper.SetApprenticeDetails(employerReviewYourCohortPage, numberOfApprentices);
 
-        protected virtual Func<AddAnApprenitcePage, ChooseYourMainTrainingProviderPage> AddTrainingProviderDetailsFunc() => AddTrainingProviderStepsHelper.AddTrainingProviderDetailsFunc();
+        protected virtual Func<HowToAddLearnersPage, ChooseYourMainTrainingProviderPage> AddTrainingProviderDetailsFunc() => AddTrainingProviderStepsHelper.AddTrainingProviderDetailsFunc();
 
         private StartAddingApprenticesPage ConfirmProviderDetailsAreCorrect() => _confirmProviderDetailsHelper.ConfirmProviderDetailsAreCorrect(false, AddTrainingProviderDetailsFunc());
 

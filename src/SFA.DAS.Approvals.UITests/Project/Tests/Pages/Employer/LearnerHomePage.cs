@@ -31,10 +31,10 @@ public class LearnerHomePage(ScenarioContext context) : InterLearnersHomePage(co
     private static By ZenHelpWidgetScript1 => By.Id("ze-snippet");
     private static By ZenHelpWidgetScript2 => By.Id("co-snippet");
 
-    public AddAnApprenitcePage ClickAddALearnerLink()
+    public HowToAddLearnersPage ClickAddALearnerLink()
     {
         formCompletionHelper.ClickElement(AddALearnerLink);
-        return new AddAnApprenitcePage(context);
+        return new HowToAddLearnersPage(context);
     }
 
     public AccessibilityStatementPage ClickAccessibilityStatement()
