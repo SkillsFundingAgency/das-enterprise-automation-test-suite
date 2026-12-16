@@ -93,34 +93,9 @@ public class PayeHooks(ScenarioContext context)
         {
             var empRefs = _objectContext.GetMongoDbDataHelpers().Select(x => x.EmpRef).ToList();
 
-            foreach (var empRef in empRefs)
-            {
-                if (context.TryGetValue($"{typeof(DeclarationsDataGenerator).FullName}_{empRef}", out MongoDbHelper levyDecMongoDbHelper))
-                {
-                    levyDecMongoDbHelper.AsyncDeleteData().Wait();
-                    SetDebugInformation($"Declarations Deleted for, EmpRef: {empRef}");
+            MongoDbDataGenerator.DeleteSeededEmpRefs(context, empRefs);
 
-                    if (context.TryGetValue($"{typeof(EnglishFractionDataGenerator).FullName}_{empRef}", out MongoDbHelper englishFractionMongoDbHelper))
-                    {
-                        englishFractionMongoDbHelper.AsyncDeleteData().Wait();
-                        SetDebugInformation($"English Fraction Deleted for, EmpRef: {empRef}");
-                    }
-                }
-
-                if (context.TryGetValue($"{typeof(EmpRefLinksDataGenerator).FullName}_{empRef}", out MongoDbHelper emprefMongoDbHelper))
-                {
-                    emprefMongoDbHelper.AsyncDeleteData().Wait();
-                    SetDebugInformation($"EmpRef Links Deleted, EmpRef: {empRef}");
-                }
-
-                if (context.TryGetValue($"{typeof(GatewayUserDataGenerator).FullName}_{empRef}", out MongoDbHelper gatewayusermongoDbHelper))
-                {
-                    gatewayusermongoDbHelper.AsyncDeleteData().Wait();
-                    SetDebugInformation($"Gateway User Deleted, EmpRef: {empRef}");
-                }
-            }
-
-            SetDebugInformation($"deleted '{empRefs.Count}' emprefs from Mongo db");
+            SetDebugInformation($"deleted '{empRefs.Count}' emprefs through the HMRC mock API");
         });
     }
 
