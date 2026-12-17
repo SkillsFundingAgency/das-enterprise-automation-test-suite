@@ -3,9 +3,9 @@ using TechTalk.SpecFlow;
 
 namespace SFA.DAS.Approvals.UITests.Project.Tests.Pages.Employer
 {
-    public class AddAnApprenitcePage(ScenarioContext context) : ApprovalsApprenticeBasePage(context)
+    public class HowToAddLearnersPage(ScenarioContext context) : ApprovalsApprenticeBasePage(context)
     {
-        protected override string PageTitle => "Add a learner or send a learner request";
+        protected override string PageTitle => "How to add learners";
 
         protected override bool TakeFullScreenShot => false;
 
