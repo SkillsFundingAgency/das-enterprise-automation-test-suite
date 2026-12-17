@@ -30,5 +30,9 @@ public class RegistrationConfigurationSetup(ScenarioContext context)
         SetMongoDbConfig();
     }
 
-    public void SetMongoDbConfig() => context.SetMongoDbConfig(_configSection.GetConfigSection<MongoDbConfig>());
+    public void SetMongoDbConfig()
+    {
+        context.SetMongoDbConfig(_configSection.GetConfigSection<MongoDbConfig>());
+        context.SetHmrcMockConfig(_configSection.GetConfigSection<HmrcMockConfig>());
+    }
 }

@@ -16,5 +16,6 @@ public class PayeCreationConfigurationSetup(ScenarioContext context)
         context.SetPayeCreationConfig(_configSection.GetConfigSection<PayeCreationConfig>());
 
         context.SetMongoDbConfig(_configSection.GetConfigSection<MongoDbConfig>());
+        context.SetHmrcMockConfig(_configSection.GetConfigSection<HmrcMockConfig>());
     }
 }
